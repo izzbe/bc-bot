@@ -1,0 +1,55 @@
+# Config file
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bandcamp_bot"
+version = "0.1.0"
+requires-python = ">= 3.12"
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",  # Faster HTML parser for BS4
+]
+description = "Underground music recommendation engine using Bandcamp data"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Ian Zhang", email = "ianzhang08030612@gmail.com"}
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=24.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+    "pytest>=7.4.0",
+    "beautifulsoup4>=4.14.3"
+]
+
+[too.setuptools]
+package-dir = {"" = "src"}
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.ruff]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "N",   # pep8-naming
+    "UP",  # pyupgrade (modern Python syntax)
+    "B",   # flake8-bugbear (catches common bugs)
+]
+ignore = [
+    "E501",  # Line too long (black handles this)
+]
